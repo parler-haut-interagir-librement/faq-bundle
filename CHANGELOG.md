@@ -1,8 +1,26 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/faq-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.0-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/markup` 0.3.2-alpha, which bounds the size of the tables it renders; earlier versions are no longer
+  accepted.
+
+### Changed
+
+- The configuration page tells what a failure between the two writes of a vote does: the token stays spent and the
+  vote is lost, a double vote stays impossible. A test plays that failure.
+- The administration routes take their identifiers with `Requirement::UUID` of symfony/routing instead of their own
+  expression: a section or a question is now routed only under a UUID of version 1 or 3 to 8 with its RFC 9562
+  variant, in lowercase, as `Uuid::v7()` draws it; any other value of the same shape, the nil UUID among them, is a 404
+  of the router rather than of the controller.
 
 ## 0.1.2-alpha - 2026-12-01
 
