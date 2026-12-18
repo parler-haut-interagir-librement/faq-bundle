@@ -3,7 +3,7 @@
 ## Requirements
 
 - PHP 8.5 or later, with `ext-intl`, `ext-mbstring` and `ext-sodium`.
-- Symfony 8.2 or later, with FrameworkBundle's CSRF protection on: the votes and the counted searches are checked by
+- Symfony 8.2.2 or later, with FrameworkBundle's CSRF protection on: the votes and the counted searches are checked by
   its stateless token `phil_faq`, which needs neither a session nor a cookie.
 - Doctrine DBAL 4.5 and ORM 3.7, through DoctrineBundle.
 - Twig and Symfony UX Twig Component 3.7 or later.
@@ -72,9 +72,9 @@ phil_faq_admin:
 The component draws three recipes of the PHIL UX kit, which the Symfony UX Toolkit copies into the application:
 
 ```sh
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 The names follow the components subdirectory of the Toolkit: with `ui`, the component calls `ui:Button`. An application

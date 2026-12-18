@@ -1,5 +1,7 @@
 # phil/faq-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/faq-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/faq-bundle)
+
 **Frequently asked questions by section, searchable without JavaScript, each with a stable anchor, an anonymous
 "Was this answer useful?" vote, and the `FAQPage` JSON-LD of the page.**
 
@@ -60,9 +62,9 @@ services keep no state between requests and serve a long-running worker.
 
 ```sh
 composer require phil/faq-bundle
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ```yaml
@@ -87,7 +89,7 @@ The questions are then at `/faq/`, or wherever a template writes `<twig:PhilFaq 
 
 ## Requirements
 
-PHP 8.5 or later with `ext-intl`, `ext-mbstring` and `ext-sodium`, Symfony 8.2 or later with its CSRF protection,
+PHP 8.5 or later with `ext-intl`, `ext-mbstring` and `ext-sodium`, Symfony 8.2.2 or later with its CSRF protection,
 Symfony UX Twig Component 3.7 or later, Doctrine DBAL 4.5 and ORM 3.7. Symfony Security, the console, the YAML
 component, AssetMapper, StimulusBundle and EasyAdmin are optional.
 

@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=8569fab4de8016dc4a1a0c66ca8a8b29cebe068e6278b304b85b9bdcf2dd21af -->
+<!-- phil-dev source-sha256=cabd8c40387a063b1266811d1fad0127ad5a41cb697d1d4a7da20ab441670540 -->
 # phil/faq-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/faq-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/faq-bundle)
 
 **Questions fréquentes par section, consultables sans JavaScript, chacune avec une ancre stable, un vote anonyme
 « Cette réponse a-t-elle été utile ? » et le JSON-LD `FAQPage` de la page.**
@@ -62,9 +64,9 @@ services ne gardent aucun état entre les requêtes et conviennent à un *worker
 
 ```sh
 composer require phil/faq-bundle
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ```yaml
@@ -89,7 +91,7 @@ Les questions sont alors à `/faq/`, ou partout où un gabarit écrit `<twig:Phi
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente avec `ext-intl`, `ext-mbstring` et `ext-sodium`, Symfony 8.2 ou une version plus
+PHP 8.5 ou une version plus récente avec `ext-intl`, `ext-mbstring` et `ext-sodium`, Symfony 8.2.2 ou une version plus
 récente avec sa protection CSRF, Symfony UX Twig Component 3.7 ou une version plus récente, Doctrine DBAL 4.5 et ORM
 3.7. Symfony Security, la console, le composant YAML, AssetMapper, StimulusBundle et EasyAdmin sont facultatifs.
 

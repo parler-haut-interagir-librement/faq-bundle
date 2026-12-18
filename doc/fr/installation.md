@@ -1,10 +1,10 @@
-<!-- phil-dev source-sha256=372489802a549371f0dc9f9d516060e54de3d826a8e48c7e87aa71272e2e8ffd -->
+<!-- phil-dev source-sha256=56a94493fa70148844f7444b60c3e1d5ec0e0214a5626eee3c4ae521544a95e9 -->
 # Installation
 
 ## Prérequis
 
 - PHP 8.5 ou une version plus récente, avec `ext-intl`, `ext-mbstring` et `ext-sodium`.
-- Symfony 8.2 ou une version plus récente, avec la protection CSRF de FrameworkBundle activée : les votes et les
+- Symfony 8.2.2 ou une version plus récente, avec la protection CSRF de FrameworkBundle activée : les votes et les
   recherches comptées sont vérifiés par son jeton sans état `phil_faq`, qui n'exige ni session ni témoin.
 - Doctrine DBAL 4.5 et ORM 3.7, par DoctrineBundle.
 - Twig et Symfony UX Twig Component 3.7 ou une version plus récente.
@@ -74,9 +74,9 @@ phil_faq_admin:
 Le composant utilise trois recettes du kit PHIL UX, que le Symfony UX Toolkit copie dans l'application :
 
 ```sh
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install copy-button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 Les noms suivent le sous-répertoire des composants du Toolkit : avec `ui`, le composant appelle `ui:Button`. Une
