@@ -6,6 +6,23 @@ All notable changes to `phil/faq-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.5-alpha - 2026-12-22
+
+### Changed
+
+- The test kernel draws with the UX kit of its own checkout: it read the one of the main checkout first, so that the
+  tests run in a worktree proved another version of the kit.
+- The list of the administration reads the questions of every section in one query: it made one per section.
+  `FaqRepository::questions()` reads them for display only: a change made to one of them is not stored.
+- A test holds the list of the administration to its number of queries, so that no query is added for each row. The
+  development requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.2.4-alpha - 2026-12-18
 
 ### Changed

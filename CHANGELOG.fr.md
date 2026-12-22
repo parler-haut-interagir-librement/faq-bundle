@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6c3b0282b7d0c14f64d5b4c7fe0d17da61c2d535beace22a126d98a8c883df50 -->
+<!-- phil-dev source-sha256=7ecc846600595cce5789cd4a6521e2ad6ce942caaf7bb5148c7b1c963c9855d8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/faq-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.5-alpha - 2026-12-22
+
+### Modifié
+
+- Le noyau de test dessine avec le kit UX de sa propre copie de travail : il lisait d'abord celui du dépôt principal, si
+  bien que les tests lancés dans un worktree prouvaient une autre version du kit.
+- La liste de l'administration lit les questions de toutes les sections en une requête : elle en faisait une par
+  section. `FaqRepository::questions()` les lit pour l'affichage seulement : un changement fait à l'une d'elles n'est
+  pas enregistré.
+- Un test tient la liste de l'administration à son nombre de requêtes, afin qu'aucune requête ne s'ajoute pour chaque
+  ligne. Les dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.2.4-alpha - 2026-12-18
 

@@ -7,6 +7,7 @@ namespace Phil\FaqBundle\Tests\Functional\App;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Override;
+use Phil\DevTools\Testing\Query\QueryCountingMiddleware;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -91,10 +92,10 @@ final class TestKernel extends Kernel
             mkdir($target, recursive: true);
         }
 
-        // The kit beside this package in the public monorepo, else among the development requirements of the monorepo's
+        // The kit beside this package in the monorepo, else among the development requirements of the monorepo's
         // root, else among those of the package alone.
         $kit = array_find(
-            [__DIR__.'/../../../../../../phil/packages/ux-kit-bundle', __DIR__.'/../../../../../vendor/phil/ux-kit-bundle', __DIR__.'/../../../../ux-kit-bundle'],
+            [__DIR__.'/../../../../ux-kit-bundle', __DIR__.'/../../../../../vendor/phil/ux-kit-bundle'],
             static fn (string $directory): bool => is_file($directory.'/manifest.json'),
         ) ?? __DIR__.'/../../../vendor/phil/ux-kit-bundle';
 
@@ -109,6 +110,7 @@ final class TestKernel extends Kernel
 
     private function configureContainer(ContainerConfigurator $container): void
     {
+        QueryCountingMiddleware::register($container);
         $container->parameters()->set('.ux_toolkit.components.subdirectory', 'ui');
         $container->extension('framework', [
             'secret' => 'a test secret that is long enough',
