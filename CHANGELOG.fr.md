@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7ecc846600595cce5789cd4a6521e2ad6ce942caaf7bb5148c7b1c963c9855d8 -->
+<!-- phil-dev source-sha256=2401e60682f24ac5c72b4a81320395427698456a1ee3023b3d5a87cb9bd34678 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/faq-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.6-alpha - 2026-12-26
+
+### Modifié
+
+- Les sections et leurs questions sont marquées `data-slot="accordion"`, `accordion-item`, `accordion-trigger` et
+  `accordion-content`, sans les classes `isAccordion…`, que `phil/ux-css` 0.9 n'a plus. Il leur faut `phil/ux-css` 0.8 ou
+  plus : avec une version antérieure, elles perdent leur allure. Les classes BEM restent.
+
+### Sécurité
+
+- Exige `phil/markup` 0.6.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
 
 ## 0.2.5-alpha - 2026-12-22
 
